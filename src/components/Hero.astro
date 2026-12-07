@@ -4,9 +4,69 @@ import { Image } from "astro:assets";
 
 <section
   id="hero"
-  class="min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden"
+  class="min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden relative"
 >
-  <div class="max-w-4xl mx-auto">
+  <!-- Ink Splash Canvas — decorative background art -->
+  <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <svg
+      class="absolute w-full h-full top-0 left-0"
+      viewBox="0 0 1200 800"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <!-- Primary ink blob — top right quadrant -->
+      <path
+        class="ink-splash"
+        d="M 980 -80 C 1050 20 1160 60 1190 160 C 1220 260 1150 340 1100 400
+           C 1050 460 980 480 920 450 C 860 420 830 360 800 300
+           C 770 240 760 170 800 110 C 840 50 910 -180 980 -80 Z"
+        fill="white"
+        fill-opacity="0.055"
+      />
+      <!-- Secondary ink blob — bottom left -->
+      <path
+        class="ink-splash"
+        d="M -60 560 C 10 500 80 520 140 570 C 200 620 220 700 180 760
+           C 140 820 60 840 10 800 C -40 760 -120 700 -100 640
+           C -80 580 -130 620 -60 560 Z"
+        fill="white"
+        fill-opacity="0.04"
+      />
+      <!-- Tertiary ink wash — center-right diffuse -->
+      <ellipse
+        class="ink-splash"
+        cx="1050" cy="380"
+        rx="180" ry="120"
+        fill="white"
+        fill-opacity="0.022"
+      />
+      <!-- Ink splatter cluster — near hero title area -->
+      <circle cx="720" cy="95" r="18" fill="white" fill-opacity="0.038" />
+      <circle cx="750" cy="75" r="8" fill="white" fill-opacity="0.028" />
+      <circle cx="700" cy="115" r="5" fill="white" fill-opacity="0.022" />
+      <circle cx="770" cy="108" r="3" fill="white" fill-opacity="0.018" />
+      <circle cx="688" cy="82" r="2.5" fill="white" fill-opacity="0.015" />
+      <!-- Splatter scatter — upper right -->
+      <circle cx="880" cy="140" r="12" fill="white" fill-opacity="0.032" />
+      <circle cx="905" cy="122" r="5" fill="white" fill-opacity="0.025" />
+      <circle cx="860" cy="158" r="4" fill="white" fill-opacity="0.020" />
+      <circle cx="922" cy="148" r="2" fill="white" fill-opacity="0.015" />
+      <!-- Fine micro splatter dots -->
+      <circle cx="810" cy="200" r="3" fill="white" fill-opacity="0.030" />
+      <circle cx="830" cy="188" r="2" fill="white" fill-opacity="0.022" />
+      <circle cx="850" cy="215" r="1.5" fill="white" fill-opacity="0.018" />
+      <circle cx="795" cy="220" r="1" fill="white" fill-opacity="0.015" />
+      <!-- Registration mark — bottom right -->
+      <g transform="translate(1140, 740)" fill="white" fill-opacity="0.06" font-family="monospace" font-size="14">
+        <line x1="-10" y1="0" x2="10" y2="0" stroke="white" stroke-opacity="0.06" stroke-width="1"/>
+        <line x1="0" y1="-10" x2="0" y2="10" stroke="white" stroke-opacity="0.06" stroke-width="1"/>
+        <circle cx="0" cy="0" r="6" stroke="white" stroke-opacity="0.06" stroke-width="1" fill="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="max-w-4xl mx-auto relative z-10">
     <div class="grid md:grid-cols-5 gap-12 items-center">
       <!-- Text Content -->
       <div class="md:col-span-3 space-y-6">
@@ -30,7 +90,7 @@ import { Image } from "astro:assets";
           data-animate="fade-right"
           data-delay="200"
         >
-          I build things for the web.
+          Full Stack & AI Engineer.
         </h2>
 
         <p
@@ -38,7 +98,7 @@ import { Image } from "astro:assets";
           data-animate="fade-up"
           data-delay="300"
         >
-          I'm a software engineer specializing in building exceptional digital experiences. Currently focused on creating <span class="text-mint hover:underline cursor-default">accessible</span>, <span class="text-mint hover:underline cursor-default">human-centered</span> products that make a difference.
+          I build desktop cross-platform apps, reactive web platforms, and deep learning pipelines. Focused on engineering high-performance software with <span class="text-mint hover:underline cursor-default">Tauri & Rust</span>, <span class="text-mint hover:underline cursor-default">TypeScript</span>, and <span class="text-mint hover:underline cursor-default">Applied AI</span>.
         </p>
 
         <div
@@ -101,7 +161,7 @@ import { Image } from "astro:assets";
               height={320}
             />
             <div
-              class="absolute inset-0 bg-mint/20 mix-blend-multiply group-hover:opacity-0 transition-opacity duration-300"
+              class="absolute inset-0 bg-white/10 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-300"
             >
             </div>
           </div>

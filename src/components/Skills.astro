@@ -34,8 +34,10 @@ const skillCategories = [
       { name: "Express.js", icon: "fas fa-code", color: "#FFFFFF" },
       { name: "Hapi.js", icon: "fas fa-code", color: "#F6A623" },
       { name: "Laravel", icon: "fab fa-laravel", color: "#FF2D20" },
+      { name: "PHP", icon: "fab fa-php", color: "#777BB4" },
       { name: "Java", icon: "fab fa-java", color: "#ED8B00" },
       { name: "Spring Boot", icon: "fas fa-leaf", color: "#6DB33F" },
+      { name: "C", icon: "fas fa-code", color: "#A8B9CC" },
       { name: "C#", icon: "fas fa-code", color: "#512BD4" },
       { name: ".NET", icon: "fas fa-cube", color: "#512BD4" },
       { name: "Golang", icon: "fas fa-code", color: "#00ADD8" },
@@ -47,6 +49,20 @@ const skillCategories = [
       { name: "GraphQL", icon: "fas fa-project-diagram", color: "#E10098" },
       { name: "gRPC", icon: "fas fa-exchange-alt", color: "#244C5A" },
       { name: "Python", icon: "fab fa-python", color: "#3776AB" },
+    ]
+  },
+  {
+    category: 'IoT, PLC & Automation',
+    icon: '📟',
+    skills: [
+      { name: "PLC", icon: "fas fa-industry", color: "#F58220" },
+      { name: "IoT", icon: "fas fa-wifi", color: "#10B981" },
+      { name: "IIoT", icon: "fas fa-network-wired", color: "#3B82F6" },
+      { name: "MQTT", icon: "fas fa-satellite-dish", color: "#9333EA" },
+      { name: "ESP32", icon: "fas fa-microchip", color: "#E11D48" },
+      { name: "Node-RED", icon: "fas fa-diagram-project", color: "#DC2626" },
+      { name: "Cisco", icon: "fas fa-network-wired", color: "#0284C7" },
+      { name: "Networking", icon: "fas fa-ethernet", color: "#0EA5E9" },
     ]
   },
   {
@@ -65,6 +81,7 @@ const skillCategories = [
     skills: [
       { name: "Kafka", icon: "fas fa-stream", color: "#231F20" },
       { name: "RabbitMQ", icon: "fas fa-paper-plane", color: "#FF6600" },
+      { name: "MQTT", icon: "fas fa-satellite-dish", color: "#9333EA" },
     ]
   },
   {
@@ -73,6 +90,7 @@ const skillCategories = [
     skills: [
       { name: "Docker", icon: "fab fa-docker", color: "#2496ED" },
       { name: "Linux", icon: "fab fa-linux", color: "#FCC624" },
+      { name: "Proxmox", icon: "fas fa-server", color: "#E57000" },
       { name: "Maven", icon: "fas fa-cube", color: "#C71A36" },
       { name: "Gradle", icon: "fas fa-cogs", color: "#02303A" },
       { name: "Bun", icon: "fas fa-bread-slice", color: "#FBF0DF" },
@@ -175,8 +193,15 @@ const skillCategories = [
     transform: translateY(-2px);
   }
   
+  /* Mute brand icon colors for monochrome ink-paper cohesion; reveal on hover */
+  .skill-tag i {
+    filter: saturate(0.35) brightness(0.75);
+    transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
   .skill-tag:hover i {
+    filter: saturate(1) brightness(1);
     transform: scale(1.2);
-    transition: transform 0.3s ease;
+    transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
   }
 </style>

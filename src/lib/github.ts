@@ -23,11 +23,27 @@ interface CacheEntry<T> {
 const GITHUB_USERNAME = 'caleheinzz25';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
-/**
- * Mapping of repository names to specific technology tags
- */
 export const REPO_TECH_MAP: Record<string, string[]> = {
-    'portofolio-2': ['Astro', 'SolidJS', 'Tailwind CSS', 'TypeScript'],
+    'retailhub': ['Tauri', 'Rust', 'TypeScript', 'Supabase', 'TanStack Router', 'Tailwind CSS'],
+    'portofolio-2': ['Astro 5', 'SolidJS', 'Tailwind CSS 4', 'TypeScript'],
+    'pneumonia-segmentation-unet': ['Python', 'PyTorch', 'U-Net', 'OpenCV', 'Deep Learning'],
+    'mcp-client-gemini': ['TypeScript', 'Node.js', 'MCP', 'Gemini API'],
+    'realtime-energy-monitoring': ['TypeScript', 'IoT', 'Tailwind CSS', 'Chart.js'],
+    'golang-sveltekit-realtime-chatapp': ['Golang', 'SvelteKit', 'WebSockets', 'Tailwind CSS'],
+    'jwt-auth-with-refreshToken-and-versionToken': ['Java', 'Spring Boot', 'JWT', 'Security'],
+    'QuizPilot': ['TypeScript', 'React', 'Tailwind CSS'],
+    'txt-to-webnovel': ['TypeScript', 'Node.js', 'AI'],
+    'txt-to-novel-web': ['TypeScript', 'Next.js', 'Tailwind CSS'],
+    'sistem-pengelolaan-nilai-laravel': ['PHP', 'Laravel', 'MySQL'],
+    'Lungmask': ['Python', 'PyTorch', 'Computer Vision'],
+    'laundry-management': ['PHP', 'Laravel', 'MySQL'],
+    'marketplace-prototype-frontend': ['React', 'JavaScript', 'CSS3'],
+    'marketplace-prototype-backend': ['Node.js', 'Express', 'MongoDB'],
+    'contact-manager-app': ['JavaScript', 'Node.js', 'Express'],
+    'notes-app': ['React', 'JavaScript', 'Tailwind CSS'],
+    'todo-list-app': ['JavaScript', 'HTML5', 'CSS3'],
+    'discord-bot': ['JavaScript', 'Node.js', 'Discord.js'],
+    'sidebar-solidjs': ['SolidJS', 'TypeScript', 'Tailwind CSS'],
     'typing-speed': ['React', 'TypeScript', 'Tailwind CSS'],
     'snake-game': ['TypeScript', 'HTML5', 'CSS3'],
     'memory-match': ['SolidJS', 'TypeScript', 'Tailwind CSS'],

@@ -4,20 +4,20 @@ import { join } from "path";
 
 const ROOT_DIR = join(import.meta.dir, "..");
 
-describe("Feature R1: Terminal CLI Overlay (src/components/TerminalOverlay.astro)", () => {
-  const filePath = join(ROOT_DIR, "src/components/TerminalOverlay.astro");
+describe("Feature R1: Terminal CLI in Playground (src/components/Playground.astro)", () => {
+  const filePath = join(ROOT_DIR, "src/components/Playground.astro");
   const content = readFileSync(filePath, "utf-8");
 
   test("R1.1: File exists and contains essential elements", () => {
-    expect(content).toContain("id=\"terminal-overlay\"");
-    expect(content).toContain("id=\"terminal-toggle-btn\"");
+    expect(content).toContain("id=\"tab-panel-terminal\"");
+    expect(content).toContain("playground-terminal-output");
     expect(content).toContain("hisyam-cli");
   });
 
   test("R1.2: Command parser supports required commands", () => {
-    const commands = ["help", "about", "skills", "projects", "contact", "music", "games", "theme", "clear", "exit"];
+    const commands = ["help", "about", "skills", "projects", "contact", "music", "games", "theme", "clear"];
     commands.forEach((cmd) => {
-      expect(content).toContain(`case '${cmd}':`);
+      expect(content).toContain(`case "${cmd}":`);
     });
   });
 
@@ -139,50 +139,30 @@ describe("Feature R2: Career Experience Timeline (src/components/Experience.astr
   });
 });
 
-describe("Feature R3: Dynamic Theme Accent Picker (src/components/ThemeSwitcher.astro)", () => {
-  const filePath = join(ROOT_DIR, "src/components/ThemeSwitcher.astro");
-  const content = readFileSync(filePath, "utf-8");
+describe("Feature R3: Monochrome Dark & White Ink Paper Design System (src/styles/global.css)", () => {
+  const cssPath = join(ROOT_DIR, "src/styles/global.css");
+  const cssContent = readFileSync(cssPath, "utf-8");
 
-  const VALID_THEMES = ["gold", "emerald", "rose", "violet", "cyan"];
-
-  test("R3.1: All 5 preset themes defined", () => {
-    VALID_THEMES.forEach((theme) => {
-      expect(content).toContain(`name: '${theme}'`);
-    });
+  test("R3.1: Monochrome Ink Paper design tokens defined", () => {
+    expect(cssContent).toContain("--color-navy: #0a0a0c");
+    expect(cssContent).toContain("--color-light-navy: #141417");
+    expect(cssContent).toContain("--color-mint:");
+    expect(cssContent).toContain("--color-light-slate: #f4f4f6");
+    expect(cssContent).toContain("--color-slate: #a1a1aa");
   });
 
-  test("R3.2: Theme fallback logic", () => {
-    function resolveTheme(saved: string | null): string {
-      if (saved && VALID_THEMES.indexOf(saved) !== -1) {
-        return saved;
-      }
-      return "gold";
-    }
-
-    expect(resolveTheme("emerald")).toBe("emerald");
-    expect(resolveTheme("invalid")).toBe("gold");
-    expect(resolveTheme(null)).toBe("gold");
+  test("R3.2: Ink paper background patterns and utilities", () => {
+    expect(cssContent).toContain(".ink-splash");
+    expect(cssContent).toContain(".ink-divider");
+    expect(cssContent).toContain(".paper-stamp");
+    expect(cssContent).toContain(".corner-mark");
   });
 
-  test("R3.3: ARIA accessibility attributes present", () => {
-    expect(content).toContain('aria-label="Theme Accent Switcher"');
-    expect(content).toContain('aria-pressed');
-  });
-});
-
-describe("Feature Discrepancy Test: LocalStorage keys in R1 vs R3", () => {
-  const r1Content = readFileSync(join(ROOT_DIR, "src/components/TerminalOverlay.astro"), "utf-8");
-  const r3Content = readFileSync(join(ROOT_DIR, "src/components/ThemeSwitcher.astro"), "utf-8");
-
-  test("R1 and R3 localStorage key comparison", () => {
-    const r1KeyMatch = r1Content.match(/localStorage\.(?:getItem|setItem)\(['"]([^'"]+)['"]/);
-    const r3KeyMatch = r3Content.match(/localStorage\.(?:getItem|setItem)\(['"]([^'"]+)['"]/);
-
-    const r1Key = r1KeyMatch ? r1KeyMatch[1] : null;
-    const r3Key = r3KeyMatch ? r3KeyMatch[1] : null;
-
-    console.log(`[Empirical Audit] R1 LocalStorage key: '${r1Key}', R3 LocalStorage key: '${r3Key}'`);
-    // Note: If r1Key !== r3Key, this reveals a persistence mismatch between CLI theme command and GUI theme switcher!
+  test("R3.3: Theme command in Playground CLI handles monochrome ink paper theme", () => {
+    const playgroundPath = join(ROOT_DIR, "src/components/Playground.astro");
+    const playgroundContent = readFileSync(playgroundPath, "utf-8");
+    expect(playgroundContent).toContain('case "theme":');
+    expect(playgroundContent).toContain("Monochrome Dark & White Ink Paper theme");
   });
 });
 
